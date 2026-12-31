@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Para Karel</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{height:100vh;overflow:hidden;background:radial-gradient(circle at 20% 15%,#4a2169,#160a26 70%);color:#fbeaff;font-family:'Courier New',monospace;display:grid;place-items:center}
+#marco{position:relative;width:min(94vw,76vh);aspect-ratio:835/941;overflow:hidden;border:12px solid #2a1238;box-shadow:0 0 50px #d0269a88}
+.foto{position:absolute;inset:0;background:url(assets/chica.png) no-repeat;background-size:auto 100%;image-rendering:pixelated;transition:opacity 1.2s,transform 2.5s}
+#mascara{background-position:0 0;transform:translate(-35%,0)}
+#cara{background-position:100% 0;opacity:0}
+.llego #mascara{transform:none}
+.sin #cara{opacity:1}
+.hoja{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(135deg,#7b4a9ecc,#1d0b30ee);border:8px solid #2a1238;transition:transform 1.4s;z-index:2}
+.hoja::after{content:"";position:absolute;left:0;right:0;top:48%;border-top:8px solid #2a1238}
+#izq{left:0;transform-origin:left}#der{right:0;transform-origin:right}
+.abierta #izq{transform:perspective(900px) rotateY(-105deg)}
+.abierta #der{transform:perspective(900px) rotateY(105deg)}
+.toc{animation:toc .3s 3}@keyframes toc{50%{transform:translateX(5px)}}
+#texto{position:absolute;top:3%;width:100%;text-align:center;z-index:3;font-size:1.3rem;text-shadow:0 2px 8px #000}
+.beso{position:absolute;left:48%;top:42%;font-size:3rem;z-index:3;animation:beso 2.2s forwards}
+@keyframes beso{to{transform:translate(90px,-220px) scale(2);opacity:0}}
+button{font:inherit;cursor:pointer;border:4px solid #fff;border-radius:0;padding:10px 22px;background:#d0269a;color:#fff}
+#sobre{position:absolute;bottom:4%;left:50%;transform:translateX(-50%) scale(0);z-index:4;transition:transform .8s;font-size:1.1rem;white-space:nowrap}
+#sobre.ver{transform:translateX(-50%) scale(1)}
+.modal{position:fixed;inset:0;background:#0d0418cc;display:none;place-items:center;z-index:6;padding:16px}
+.modal.ver{display:grid}
+.papel{background:#fff3f9;color:#3b1233;max-width:620px;max-height:90vh;overflow:auto;padding:28px;border-radius:6px;line-height:1.6;animation:abre .7s}
+@keyframes abre{from{transform:scaleY(.05)}}
+.papel p,.papel li{margin-bottom:14px}
+#tela{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;fill:none;stroke:#fff;stroke-width:.6;filter:drop-shadow(0 0 3px #ff5cc8)}
+#tela path{stroke-dasharray:400;stroke-dashoffset:400}
+#tela.ver path{animation:hilo 1.8s forwards}@keyframes hilo{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#marco{width:min(94vw,92vh);aspect-ratio:1;background:#12071f;cursor:pointer}
+#foto{width:100%;height:100%;object-fit:contain;display:block}
+#texto{pointer-events:none}
+#sobre{transform:translateX(-50%);display:none}
+#sobre.ver{display:block;transform:translateX(-50%)}
+</style></head><body>
+<div id="marco">
+ <img id="foto" src="assets/1_toc.png" alt="Ella tocando la ventana">
+ <div id="texto" aria-live="polite"></div>
+ <button id="sobre">💌 Abrir la carta</button>
+</div>
+<svg id="tela" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+ <path d="M100 0 L50 82"/>
+ <path d="M50 82C10 55 12 20 32 20Q46 20 50 34Q54 20 68 20C88 20 90 55 50 82"/>
+ <path d="M50 71C23 51 23 29 34 29Q46 30 50 45Q54 30 66 29C77 29 77 51 50 71"/>
+ <path d="M50 34V82M32 20L50 60L68 20M19 39L50 60L81 39M31 63L50 60L69 63"/>
+</svg>
+
+<div class="modal" id="carta"><div class="papel">
+<p>Karel, mi vida. ❤️</p>
+<p>Sé que a veces tenemos problemas, que no siempre sé expresar lo que siento de la mejor manera y que quizá hay momentos en los que, en lugar de hacerte sentir tranquilo, termino siendo parte de tus preocupaciones. Pero créeme, amor, lo último que quisiera en este mundo es convertirme en una razón para tu estrés o tu ansiedad. Te amo con todo mi corazón y agradezco cada segundo que la vida me permite compartir contigo.</p>
+<p>Sé que tengo muchas cosas que mejorar, que todavía estoy aprendiendo a comunicarme, a entenderte y a amar de una manera que también te haga sentir amado, comprendido y en paz. No quiero prometerte que nunca tendremos dificultades, porque sería mentirte; quiero prometerte que no dejaré de trabajar en mí, que siempre intentaré encontrar la manera de entendernos y que nunca daré por sentado el amor tan bonito que estamos construyendo.</p>
+<p>Y es que, mi amor, si algo tengo claro es que tú eres mi Peter Parker, ese Peter de Andrew Garfield que me recuerda que incluso las personas más fuertes tienen heridas, miedos y días en los que no saben cómo sostenerlo todo. Y quiero que sepas que no tienes que ser fuerte todo el tiempo conmigo. También puedes cansarte, equivocarte, tener miedo y bajar la guardia. Quiero ser ese lugar al que puedas volver cuando el mundo se sienta demasiado pesado.</p>
+<p>Dicen que un gran poder conlleva una gran responsabilidad, y yo creo que amar a alguien de verdad también. Porque tener tu corazón en mis manos significa cuidarlo, respetarlo y entender que no es algo que deba tomar a la ligera. No quiero ser la persona que te haga perder la fe en el amor, quiero ser alguien que te demuestre que vale la pena quedarse, crecer y construir algo bonito.</p>
+<p>No sé qué nos tenga preparado la vida, pero sí sé que, mientras nos elijamos, quiero seguir descubriendo el mundo contigo. Quiero tus días buenos, pero también aprender a acompañarte en los difíciles. Quiero reír contigo hasta que nos duela el estómago, cumplir nuestros planes y tener muchísimas historias que algún día recordemos con una sonrisa.</p>
+<p>Te amo, Karel. No porque todo sea perfecto, sino porque incluso con nuestras imperfecciones encuentro en ti a alguien con quien quiero seguir intentándolo. Eres mi persona favorita, mi niño, y si pudiera volver a elegir, con todo lo que sé y con todo lo que todavía nos falta vivir, volvería a encontrarte. ❤️</p>
+<button id="cerrar">Cerrar la carta</button>
+</div></div>
+
+<div class="modal" id="calma"><div class="papel">
+<p><b>Para cuando la ansiedad apriete 🕸️</b></p>
+<ol>
+<li>Detente y apoya los pies en el piso. No tienes que resolver todo ahora.</li>
+<li>Inhala por la nariz 4 segundos y suelta el aire despacio 6 segundos. Repite 5 veces.</li>
+<li>Nombra 5 cosas que ves, 4 que puedes tocar, 3 que oyes, 2 que hueles y 1 que saboreas.</li>
+<li>Afloja la mandíbula, los hombros y las manos.</li>
+<li>Escríbele o llama a alguien de confianza. No tienes que pasarlo solo.</li>
+</ol>
+<p>Si pasa seguido o te cuesta hacer tu día, hablar con un profesional ayuda. Si hay dolor en el pecho, desmayo o falta de aire que no cede, busca atención médica de inmediato.</p>
+<button id="otra">Ver la animación otra vez</button>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id), m=$('marco'), f=$('foto'), t=$('texto');
+let escena=1;
+t.textContent='Toc, toc, toc… (haz clic para abrirme)';
+function besos(){for(let i=0;i<6;i++)setTimeout(()=>{const b=document.createElement('div');b.className='beso';b.textContent=i?'💗':'💋';m.append(b);setTimeout(()=>b.remove(),2300)},i*220)}
+m.onclick=()=>{
+ if(escena===1){escena=2;f.src='assets/2_beso.png';f.alt='Ella sin máscara';t.textContent='Muak (otro clic)';besos()}
+ else if(escena===2){escena=3;f.src='assets/3_carta.png';f.alt='Ella entregando la carta';t.textContent='Es para ti';$('sobre').classList.add('ver')}
+ else if($('sobre').classList.contains('ver'))$('carta').classList.add('ver');
+};
+$('cerrar').onclick=()=>{$('carta').classList.remove('ver');$('sobre').classList.remove('ver');t.textContent='';escena=4;$('tela').classList.add('ver');
+ setTimeout(()=>{$('tela').classList.remove('ver');$('calma').classList.add('ver')},3500)};
+$('otra').onclick=()=>location.reload();
+</script></body></html>
